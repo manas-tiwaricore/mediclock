@@ -1,0 +1,57 @@
+=====================================
+   MediClock - Medicine Scheduler
+=====================================
+
+1. Add medicines
+2. View medicines
+3. Check low stock
+4. Generate schedule (schedule.html)
+5. Exit
+Enter your choice: How many medicines to add? 
+--- Medicine 1 ---
+Medicine name       : Dosage (e.g. 1 tablet): Morning?   (1 = Yes, 0 = No): Afternoon? (1 = Yes, 0 = No): Night?     (1 = Yes, 0 = No): Food (1 = Before, 0 = After): Tablets in stock          : 
+--- Medicine 2 ---
+Medicine name       : Dosage (e.g. 1 tablet): Morning?   (1 = Yes, 0 = No): Afternoon? (1 = Yes, 0 = No): Night?     (1 = Yes, 0 = No): Food (1 = Before, 0 = After): Tablets in stock          : 
+--- Medicine 3 ---
+Medicine name       : Dosage (e.g. 1 tablet): Morning?   (1 = Yes, 0 = No): Afternoon? (1 = Yes, 0 = No): Night?     (1 = Yes, 0 = No): Food (1 = Before, 0 = After): Tablets in stock          : 
+--- Medicine 4 ---
+Medicine name       : Dosage (e.g. 1 tablet): Morning?   (1 = Yes, 0 = No): Afternoon? (1 = Yes, 0 = No): Night?     (1 = Yes, 0 = No): Food (1 = Before, 0 = After): Tablets in stock          : 
+--- Medicine 5 ---
+Medicine name       : Dosage (e.g. 1 tablet): Morning?   (1 = Yes, 0 = No): Afternoon? (1 = Yes, 0 = No): Night?     (1 = Yes, 0 = No): Food (1 = Before, 0 = After): Tablets in stock          : 
+  Saved. Total medicines: 5
+
+1. Add medicines
+2. View medicines
+3. Check low stock
+4. Generate schedule (schedule.html)
+5. Exit
+Enter your choice: 
+No  Name                 Dosage         M    A    N    Food    Stock
+-----------------------------------------------------------------------
+1   Pantoprazole 40mg    1 capsule      Yes  -    -    Before  12
+2   Paracetamol 500mg    1 tablet       Yes  Yes  Yes  After   2
+3   Metformin 500mg      1 tablet       Yes  -    Yes  After   18
+4   Vitamin D3           1 softgel      -    Yes  -    After   3
+5   Melatonin 3mg        1 tablet       -    -    Yes  After   10
+
+1. Add medicines
+2. View medicines
+3. Check low stock
+4. Generate schedule (schedule.html)
+5. Exit
+Enter your choice:   [!] LOW STOCK: Paracetamol 500mg - only 2 left. Please refill.
+  [!] LOW STOCK: Vitamin D3 - only 3 left. Please refill.
+
+1. Add medicines
+2. View medicines
+3. Check low stock
+4. Generate schedule (schedule.html)
+5. Exit
+Enter your choice:   schedule.html created successfully. Opening in browser...
+
+1. Add medicines
+2. View medicines
+3. Check low stock
+4. Generate schedule (schedule.html)
+5. Exit
+Enter your choice: Stay healthy. Goodbye!

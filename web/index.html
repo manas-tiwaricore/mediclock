@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediClock — C Medicine Scheduler · Live Demo & Output</title>
+  <meta name="description" content="Live interactive website, terminal output, generated schedule.html result, and full C source code for the MediClock Medicine Scheduler project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="currentColor" opacity="0.12" />
+            <circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="2" />
+            <path d="M14 9.5V14L17.2 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11 14H13.2" stroke="currentColor" stroke-width="0" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>MediClock</strong>
+          <small>C Project · Live Showcase</small>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#live-result">Live Result</a>
+        <a href="#console">Console Output</a>
+        <a href="#source-code">Source Code</a>
+        <a href="#run-locally">Run Locally</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="mediclock.cpp" download="mediclock.cpp" class="btn btn-secondary btn-sm">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5v.5a1 1 0 001 1h10a1 1 0 001-1v-.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>mediclock.cpp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            Compiled cleanly with <code>clang -x c -Wall -Wextra</code> · 0 warnings
+          </div>
+          <h1>MediClock — Daily Medicine Scheduler in C</h1>
+          <p class="hero-lead">
+            A menu-driven C program that stores medicines in <code>medicines.dat</code>, flags low stock
+            (≤ 3 tablets), and automatically generates a color-coded printable <code>schedule.html</code>
+            website. Test it live below, inspect the exact console output, or browse the complete source code.
+          </p>
+          <div class="hero-buttons">
+            <a href="#live-result" class="btn btn-primary">Try Live Schedule</a>
+            <a href="#console" class="btn btn-ghost">See Terminal Result</a>
+            <a href="#source-code" class="btn btn-ghost">Read C Code</a>
+          </div>
+        </div>
+
+        <div class="kpi-panel" aria-label="Live program statistics">
+          <div class="kpi-card">
+            <span class="kpi-label">Saved Medicines</span>
+            <strong class="kpi-value" id="kpiTotal">0</strong>
+            <span class="kpi-sub">of <code>MAX_MEDS = 20</code></span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Daily Doses</span>
+            <strong class="kpi-value" id="kpiDoses">0</strong>
+            <span class="kpi-sub" id="kpiSlotsBreakdown">M: 0 · A: 0 · N: 0</span>
+          </div>
+          <div class="kpi-card kpi-alert-card" id="kpiLowCard">
+            <span class="kpi-label">Low Stock Alerts</span>
+            <strong class="kpi-value" id="kpiLow">0</strong>
+            <span class="kpi-sub">threshold <code>stock &lt;= 3</code></span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Source Modules</span>
+            <strong class="kpi-value">3</strong>
+            <span class="kpi-sub">313 lines · Pure C stdio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Live Interactive Result -->
+    <section class="section" id="live-result">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Interactive Result</span>
+            <h2>Live Medicine Scheduler &amp; Generated Output</h2>
+          </div>
+          <div class="section-head-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnResetSample">Reset Sample Data</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnPrintSchedule">Print Schedule</button>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Left column: Form + Table -->
+          <div class="panel control-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Module 1 · Add Medicine</h3>
+                <p>Enforces exact C constraints: 29-char name, duplicate check, auto-default to Morning.</p>
+              </div>
+              <span class="pill-count" id="medCountBadge">5 / 20</span>
+            </div>
+
+            <form id="medForm" class="med-form" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="medName">Medicine name <small>(max 29)</small></label>
+                  <input id="medName" name="name" type="text" maxlength="29" placeholder="e.g. Amoxicillin 500mg" required />
+                </div>
+                <div class="field">
+                  <label for="medDosage">Dosage <small>(max 19)</small></label>
+                  <input id="medDosage" name="dosage" type="text" maxlength="19" placeholder="e.g. 1 tablet" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label">Time slots <small>(if none selected, defaults to Morning)</small></span>
+                <div class="toggle-group" role="group" aria-label="Time slots">
+                  <label class="slot-check slot-morning">
+                    <input type="checkbox" id="slotMorning" checked />
+                    <span>Morning</span>
+                  </label>
+                  <label class="slot-check slot-afternoon">
+                    <input type="checkbox" id="slotAfternoon" />
+                    <span>Afternoon</span>
+                  </label>
+                  <label class="slot-check slot-night">
+                    <input type="checkbox" id="slotNight" />
+                    <span>Night</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="medFood">Food timing</label>
+                  <select id="medFood">
+                    <option value="1">Before Food (1)</option>
+                    <option value="0" selected>After Food (0)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="medStock">Tablets in stock <small>(0–999)</small></label>
+                  <input id="medStock" type="number" min="0" max="999" value="10" required />
+                </div>
+              </div>
+
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Add to Schedule</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnClearAll">Clear All</button>
+              </div>
+            </form>
+
+            <div class="divider"></div>
+
+            <div class="table-head">
+              <h3>Saved List (<code>viewMedicines()</code>)</h3>
+              <span class="muted-note">Adjust stock with − / + to trigger Module 2 alerts</span>
+            </div>
+            <div class="table-wrap">
+              <table class="med-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Medicine</th>
+                    <th>Slots</th>
+                    <th>Food</th>
+                    <th>Stock</th>
+                    <th aria-label="Actions"></th>
+                  </tr>
+                </thead>
+                <tbody id="medTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right column: Schedule Output Viewer -->
+          <div class="panel result-panel">
+            <div class="panel-header result-header">
+              <div>
+                <h3>Module 3 · Output Preview</h3>
+                <p>Switch between the live board, exact C-generated <code>schedule.html</code>, HTML source, and <code>medicines.dat</code>.</p>
+              </div>
+            </div>
+
+            <div class="segmented-tabs" role="tablist" aria-label="Output view mode">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-output-tab="board">Live Schedule</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-output-tab="exact">Exact schedule.html</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-output-tab="htmlcode">HTML Source</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-output-tab="dat">medicines.dat</button>
+            </div>
+
+            <!-- Tab: Modern Board -->
+            <div class="output-pane is-active" id="pane-board" role="tabpanel">
+              <div id="lowStockBanner" class="low-stock-banner" hidden></div>
+              <div class="schedule-grid" id="scheduleGrid"></div>
+            </div>
+
+            <!-- Tab: Exact C-generated schedule.html -->
+            <div class="output-pane" id="pane-exact" role="tabpanel" hidden>
+              <div class="pane-toolbar">
+                <span class="toolbar-label">Rendered verbatim from <code>generateWebsite()</code></span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn btn-secondary btn-xs" id="btnDownloadSchedule">Download schedule.html</button>
+                  <a href="schedule.html" target="_blank" rel="noopener" class="btn btn-ghost btn-xs">Open Static Sample ↗</a>
+                </div>
+              </div>
+              <div class="iframe-shell">
+                <iframe id="exactHtmlFrame" title="Exact schedule.html generated by MediClock" sandbox=""></iframe>
+              </div>
+            </div>
+
+            <!-- Tab: HTML Source -->
+            <div class="output-pane" id="pane-htmlcode" role="tabpanel" hidden>
+              <div class="pane-toolbar">
+                <span class="toolbar-label">Generated <code>schedule.html</code> source</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn btn-secondary btn-xs" id="btnCopyHtml">Copy HTML</button>
+                  <button type="button" class="btn btn-ghost btn-xs" id="btnDownloadSchedule2">Download</button>
+                </div>
+              </div>
+              <pre class="code-box light-scroll"><code id="generatedHtmlCode"></code></pre>
+            </div>
+
+            <!-- Tab: medicines.dat -->
+            <div class="output-pane" id="pane-dat" role="tabpanel" hidden>
+              <div class="pane-toolbar">
+                <span class="toolbar-label">Exact flat-file format written by <code>saveData()</code></span>
+                <button type="button" class="btn btn-secondary btn-xs" id="btnCopyDat">Copy .dat</button>
+              </div>
+              <pre class="code-box"><code id="datPreviewCode"></code></pre>
+              <p class="dat-help">
+                Line 1 stores <code>count</code>. Each medicine uses 3 lines: name, dosage, and five integers:
+                <code>morning afternoon night beforeFood stock</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Terminal Result & Interactive C Console -->
+    <section class="section section-tinted" id="console">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Terminal Execution</span>
+            <h2>Console Output &amp; Interactive Menu Simulator</h2>
+          </div>
+          <p class="section-desc">
+            Inspect the real stdout captured from the compiled macOS binary, or press menu choices <code>1–5</code> to run MediClock live.
+          </p>
+        </div>
+
+        <div class="terminal-window">
+          <div class="terminal-chrome">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="terminal-title">zsh — ./mediclock</div>
+            <div class="terminal-tabs" role="tablist" aria-label="Console view mode">
+              <button type="button" class="term-tab is-active" role="tab" aria-selected="true" data-term-tab="interactive">Interactive Console</button>
+              <button type="button" class="term-tab" role="tab" aria-selected="false" data-term-tab="verified">Verified Native Run</button>
+            </div>
+          </div>
+
+          <!-- Interactive Console -->
+          <div class="term-pane is-active" id="term-interactive" role="tabpanel">
+            <div class="term-output" id="termOutput" aria-live="polite"></div>
+            <div class="term-controls">
+              <div class="quick-cmds">
+                <span class="quick-label">Quick menu input:</span>
+                <button type="button" class="cmd-chip" data-menu-choice="1">1. Add sample</button>
+                <button type="button" class="cmd-chip" data-menu-choice="2">2. View medicines</button>
+                <button type="button" class="cmd-chip" data-menu-choice="3">3. Check low stock</button>
+                <button type="button" class="cmd-chip" data-menu-choice="4">4. Generate HTML</button>
+                <button type="button" class="cmd-chip" data-menu-choice="5">5. Exit</button>
+                <button type="button" class="cmd-chip cmd-clear" id="btnClearTerm">Reset</button>
+              </div>
+              <form id="termInputForm" class="term-input-row">
+                <span class="term-prompt">$</span>
+                <input id="termInput" type="text" placeholder="Type choice (1–5) and press Enter..." autocomplete="off" />
+                <button type="submit" class="btn btn-primary btn-xs">Run</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Verified Native Run -->
+          <div class="term-pane" id="term-verified" role="tabpanel" hidden>
+            <div class="verified-bar">
+              <span>Captured directly from running <code>clang -x c -Wall -Wextra -o mediclock mediclock.cpp &amp;&amp; ./mediclock</code></span>
+              <button type="button" class="btn btn-secondary btn-xs" id="btnCopyVerified">Copy Output</button>
+            </div>
+            <div class="term-output" id="verifiedOutput">Loading captured output...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Source Code Viewer -->
+    <section class="section" id="source-code">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Full Source</span>
+            <h2><code>mediclock.cpp</code> (Pure C Implementation)</h2>
+          </div>
+          <div class="section-head-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnCopySource">Copy Source</button>
+            <a href="mediclock.cpp" download="mediclock.cpp" class="btn btn-primary btn-sm">Download .cpp</a>
+          </div>
+        </div>
+
+        <div class="module-filters" role="group" aria-label="Jump to code module">
+          <button type="button" class="filter-chip is-active" data-range="all">All Code (313 lines)</button>
+          <button type="button" class="filter-chip" data-range="1-25">Struct &amp; Constants</button>
+          <button type="button" class="filter-chip" data-range="26-48">Input Validation</button>
+          <button type="button" class="filter-chip" data-range="50-90">File Handling</button>
+          <button type="button" class="filter-chip" data-range="92-140">Module 1: Add</button>
+          <button type="button" class="filter-chip" data-range="163-179">Module 2: Low Stock</button>
+          <button type="button" class="filter-chip" data-range="181-283">Module 3: HTML</button>
+          <button type="button" class="filter-chip" data-range="285-313">Main Menu</button>
+        </div>
+
+        <div class="source-shell">
+          <div class="source-meta">
+            <span class="source-filename">mediclock.cpp</span>
+            <span class="source-lang">C · stdio.h / stdlib.h / string.h</span>
+          </div>
+          <div class="source-scroll" id="sourceScroll">
+            <pre class="source-pre"><code id="sourceCodeBlock">Loading source code...</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: How to Run Locally -->
+    <section class="section section-tinted" id="run-locally">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Quick Setup</span>
+            <h2>Compile &amp; Run Locally</h2>
+          </div>
+          <p class="section-desc">
+            The source uses pure C headers (<code>stdio.h</code>, <code>stdlib.h</code>, <code>string.h</code>) saved with a <code>.cpp</code> extension, so pass <code>-x c</code> on gcc/clang (or compile directly with any C/C++ compiler).
+          </p>
+        </div>
+
+        <div class="setup-grid">
+          <div class="setup-card">
+            <span class="setup-badge">macOS / Linux</span>
+            <h3>Compile with clang or gcc</h3>
+            <pre class="mini-cmd"><code>clang -x c -Wall -Wextra -o mediclock mediclock.cpp
+./mediclock</code></pre>
+          </div>
+          <div class="setup-card">
+            <span class="setup-badge">Windows (MinGW)</span>
+            <h3>Compile in Command Prompt</h3>
+            <pre class="mini-cmd"><code>gcc -x c -Wall -o mediclock.exe mediclock.cpp
+mediclock.exe</code></pre>
+          </div>
+          <div class="setup-card">
+            <span class="setup-badge">Generated Files</span>
+            <h3>Created automatically at runtime</h3>
+            <ul class="setup-list">
+              <li><code>medicines.dat</code> — persists saved records between runs.</li>
+              <li><code>schedule.html</code> — opens in your default browser on choice <code>4</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>MediClock</strong> — Daily Medicine Scheduler built in C</span>
+      <span>Live demo mirrors <code>mediclock.cpp</code> logic &amp; verified binary output.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
